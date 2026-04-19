@@ -1,9 +1,13 @@
+# IdP Initiated SSO のクライアント URL 名
+- IdP Initiated SSO のクライアント URL 名を決める
+  - （例）`dummy-client`
+
 # SPデータ取得
 - 応答 URL (Assertion Consumer Service URL) の取得
   - Identity providers > Add SAML provider をクリック
   - Alias を入力
     - （例）`entraid`
-  - 応答 URL (Assertion Consumer Service URL) の値＋`/clients/dummy-client` を作成
+  - 応答 URL (Assertion Consumer Service URL) の値＋`/clients/`＋IdP Initiated SSO のクライアント URL 名を作成
      - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client
 
 # Microsoft Entra 管理センター
@@ -87,7 +91,50 @@
 
 - ID プロバイダーのFirst login flow override に設定
 
+# Keyclaok に クライアントを作成
 
+## SP メタデータのエクスポート
+- ID プロバイダーの `SAML 2.0 Service Provider Metadata` リンクを右クリックして保存
 
+## メタデータの修正
+- SingleLogoutService の Location の値に `/clients/dummy-client` を追記
+- Entity
+```diff
+<md:EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
+    xmlns:md="urn:oasis:names:tc:SAML:2.0:metadata"
+    xmlns:saml="urn:oasis:names:tc:SAML:2.0:assertion" xmlns:ds="http://www.w3.org/2000/09/xmldsig#"
+-    entityID="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test"
++    entityID="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client"
+    ID="ID_6e40ff46-17c5-4dd4-a6e9-9c8f79f83e75">
+    <md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"
+        AuthnRequestsSigned="false" WantAssertionsSigned="false">
+        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
+        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
+        <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</md:NameIDFormat>
+        <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"
++            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client"
+            isDefault="true" index="1"></md:AssertionConsumerService>
+        <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"
++            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client"
+            index="2"></md:AssertionConsumerService>
+        <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Artifact"
+-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"
++            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client"
+            index="3"></md:AssertionConsumerService>
+    </md:SPSSODescriptor>
+</md:EntityDescriptor>
+```
 
+## クライアントの作成
+- 上記で修正した SP メタデータをインポートしてクライアントを作成
+- IDP-Initiated SSO URL name に `dummy-client` を設定
+- Advanced > Assertion Consumer Service POST Binding URL に `https://www.jwt.io/ja` を設定
+
+# テスト
+## Keycloak にユーザー作成
+## Entra ID にユーザー作成
 
