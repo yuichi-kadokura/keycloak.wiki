@@ -63,7 +63,7 @@
 - SAML 証明書 > アプリのフェデレーション メタデータ URL をクリックしてコピー
   - （またはフェデレーション メタデータ XML をダウンロード）
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/5732f537-2429-4134-8cd0-cf3b9d4735ae" />
+<img alt="image" src="https://github.com/user-attachments/assets/5732f537-2429-4134-8cd0-cf3b9d4735ae" />
 
 # Keycloak
 
@@ -73,7 +73,7 @@
   - （例）`entraid`
 - SAML entity descriptor にアプリのフェデレーション メタデータ URL を貼り付け
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/29417099-3b50-4ff9-a9b3-f56a020a3713" />
+<img alt="image" src="https://github.com/user-attachments/assets/29417099-3b50-4ff9-a9b3-f56a020a3713" />
 
 - Add ボタンをクリック
 
@@ -135,6 +135,12 @@
 - Advanced > Assertion Consumer Service POST Binding URL に `https://www.jwt.io/ja` を設定
 
 # テスト
-## Keycloak にユーザー作成
-## Entra ID にユーザー作成
+- Keycloak にユーザー作成
+  - username: test
+  - email: 自分のメールアドレス
+- テスト実施
+  - Entra ID でシングルサインオンをテスト
+
+<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/d38a6770-620f-4018-b63e-b9b7766a06c1" />
+
 
