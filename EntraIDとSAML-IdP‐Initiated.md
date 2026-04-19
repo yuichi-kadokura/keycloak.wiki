@@ -44,8 +44,9 @@
 <img alt="image" src="https://github.com/user-attachments/assets/c49b9b43-1de5-4286-8d3d-f37ccd59d6ce" />
 
 - 識別子（エンティティID）と応答 URL (Assertion Consumer Service URL) の設定
-  - 両方ともKeycloakのSPデータ取得で作成した 応答 URL (Assertion Consumer Service URL) の値＋`/clients/dummy-client` を設定
-  - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client
+  - 識別子（エンティティID）：KeycloakのSPデータ取得で作成した 応答 URL (Assertion Consumer Service URL) の値＋`/clients/dummy-client` を設定
+  - 応答 URL (Assertion Consumer Service URL) ：同上
+    - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint/clients/dummy-client
 
 <img alt="image" src="https://github.com/user-attachments/assets/d944189b-dfab-4685-8e73-222d6b034516" />
 
