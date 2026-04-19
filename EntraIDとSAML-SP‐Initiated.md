@@ -54,3 +54,40 @@
 - ソース属性に `user.mail` を指定して保存ボタンをクリック
 
 <img alt="image" src="https://github.com/user-attachments/assets/53aeb9e3-0bc6-43b7-aa15-48bb5d2e1fc2" />
+
+## IdPメタデータのコピー
+- SAML 証明書 > アプリのフェデレーション メタデータ URL をクリックしてコピー
+  - （またはフェデレーション メタデータ XML をダウンロード）
+
+<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/5732f537-2429-4134-8cd0-cf3b9d4735ae" />
+
+# Keycloak
+
+## ID プロバイダー作成
+- Identity providers > Add SAML provider をクリック
+- Alias を入力
+  - （例）`entraid`
+- SAML entity descriptor にアプリのフェデレーション メタデータ URL を貼り付け
+
+<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/29417099-3b50-4ff9-a9b3-f56a020a3713" />
+
+- Add ボタンをクリック
+
+## ID プロバイダーの設定
+
+- NameID policy format を `Unspecified` にする
+- （任意）Validate Signatures をオンにする
+
+## 認証フローの作成
+- first login auto link
+  - Detect existing broker user
+  - Automatically set existing user
+
+<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/ead50a74-0176-41ba-9e16-c1db17c2eb50" />
+
+- ID プロバイダーのFirst login flow override に設定
+
+
+
+
+
