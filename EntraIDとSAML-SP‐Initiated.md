@@ -138,9 +138,10 @@
 - Keycloak にユーザー作成
   - username: test
   - email: 自分のメールアドレス
+- Entra ID にユーザー作成（不要？）
 - テスト実施
   - Entra ID でシングルサインオンをテスト
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/d38a6770-620f-4018-b63e-b9b7766a06c1" />
+<img alt="image" src="https://github.com/user-attachments/assets/d38a6770-620f-4018-b63e-b9b7766a06c1" />
 
 
