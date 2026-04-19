@@ -87,7 +87,7 @@
   - Detect existing broker user
   - Automatically set existing user
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/ead50a74-0176-41ba-9e16-c1db17c2eb50" />
+<img alt="image" src="https://github.com/user-attachments/assets/ead50a74-0176-41ba-9e16-c1db17c2eb50" />
 
 - ID プロバイダーのFirst login flow override に設定
 
