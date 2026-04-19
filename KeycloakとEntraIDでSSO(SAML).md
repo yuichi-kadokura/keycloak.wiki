@@ -67,3 +67,42 @@ volumes:
   postgres_data:
 ```
 
+- 実行
+```
+docker compose up -d --build
+```
+
+# cloudflared インストール
+- トンネリングツール
+cloudflared をダウンロードしてインストール
+mac も可能
+（ユーザー登録不要）
+
+## cloudflared の実行
+管理者で以下を実行
+```
+cloudflared tunnel --url http://localhost:8080
+
++--------------------------------------------------------------------------------------------+
+|  Your quick Tunnel has been created! Visit it at (it may take some time to be reachable):  |
+|  https://tray-kennedy-action-tba.trycloudflare.com                                         |
++--------------------------------------------------------------------------------------------+
+```
+
+## docker-compose.yml 修正
+
+```yml
+  keycloak:
+    environment:
+      # ホスト名
+      KC_HOSTNAME: "https://tray-kennedy-action-tba.trycloudflare.com"
+```
+
+## Keycloakビルド・再起動
+```
+docker compose up -d --build
+```
+
+## Keycloak にアクセスできること
+https://tray-kennedy-action-tba.trycloudflare.com
+
