@@ -77,7 +77,7 @@
 ## SP メタデータのインポート
 - メタデータ ファイルをアップロードするをクリック
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/545d84b1-24ba-4150-bf9a-0f2a4db0ac32" />
+<img alt="image" src="https://github.com/user-attachments/assets/545d84b1-24ba-4150-bf9a-0f2a4db0ac32" />
 
 - エクスポートした SP メタデータを指定してアップロード
 - 保存
