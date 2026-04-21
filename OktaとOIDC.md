@@ -9,19 +9,31 @@ https://note.com/oak_gi/n/n886eeef1248b
 https://integrator-2581354-admin.okta.com/admin/home
 
 ## 新しいアプリを作成する
-- 新しいアプリを作成するボタンをクリック
+- アプリケーション > アプリケーション > アプリ統合を作成ボタンをクリック
 
-<img alt="image" src="https://github.com/user-attachments/assets/8d2b49df-377c-470e-acf9-4ebf697a2bf2" />
+<img alt="image" src="https://github.com/user-attachments/assets/a81d42f7-541c-41ea-b6cd-538c2e567696" />
 
-- 表示名：（例）`local-keycloak-oidc`
-- 説明：（例）`local-keycloak-oidc`
+- OIDC - OpenID Connect にチェック
+- Web アプリケーションにチェック
 
-※説明も必須
+<img alt="image" src="https://github.com/user-attachments/assets/29a68640-c03a-4168-88f3-8205bd99e372" />
 
-<img alt="image" src="https://github.com/user-attachments/assets/81d9f3fe-767e-47f8-a45b-f1c088874458" />
+- 次へボタンをクリック
 
-- シングルサインオン (SSO) > OpenID Connect (OIDC) にチェック
+- アプリ統合名を入力
+  - （例）local-keycloak-oidc
+- サインインリダイレクト URI を入力
+  - （例）`https://demographic-commissioner-cancelled-liver.trycloudflare.com/*`
 
-<img alt="image" src="https://github.com/user-attachments/assets/fea52de2-55a5-4db3-8d38-3c072b5c07a6" />
+<img alt="image" src="https://github.com/user-attachments/assets/0584e8ea-f36d-4cd6-9c56-99e6f924a282" />
 
+- Organizationの​全員に​アクセスを​許可 にチェック
+- 保存ボタンをクリック
+
+<img alt="image" src="https://github.com/user-attachments/assets/740967ac-eb55-4054-a77f-29986ba5132a" />
+
+## ディスカバリーエンドポイント
+
+- https://{{Okta 管理UIドメイン}}
+https://[integrator-2581354-admin.okta.com/.well-known/openid-configuration](https://integrator-2581354-admin.okta.com/.well-known/openid-configuration)
 
