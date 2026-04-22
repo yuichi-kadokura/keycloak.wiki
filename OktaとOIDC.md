@@ -32,8 +32,58 @@ https://integrator-2581354-admin.okta.com/admin/home
 
 <img alt="image" src="https://github.com/user-attachments/assets/740967ac-eb55-4054-a77f-29986ba5132a" />
 
-## ディスカバリーエンドポイント
+## ディスカバリーエンドポイントの確認
 
-- https://{{Okta 管理UIドメイン}}
-https://[integrator-2581354-admin.okta.com/.well-known/openid-configuration](https://integrator-2581354-admin.okta.com/.well-known/openid-configuration)
+- `{IdPの識別子}/.well-known/openid-configuration` と定められているらしい。
+- `https://{{Okta 管理UIドメイン}}/.well-known/openid-configuration
+- （例）https://integrator-2581354-admin.okta.com/.well-known/openid-configuration
 
+## クライアント ID とシークレットの確認
+
+- クライアント ID とシークレットをメモ
+- クライアント ID
+  - （例）`0oa125l5wyysLqlGb698`
+- シークレット
+  - （例）**************
+
+<img alt="image" src="https://github.com/user-attachments/assets/e57442b1-b7d2-4ad2-9185-e8dde87c3a6f" />
+
+# Keycloak
+
+## ID プロバイダー作成
+- Identity providers > Add Provider > OpenID Connect v1.0 をクリック
+- Alias を入力
+  - （例）`okta-oidc`
+- Discovery endpoint にディスカバリーエンドポイント URL を貼り付け
+  - （例）https://integrator-2581354-admin.okta.com/.well-known/openid-configuration
+- クライアント ID を入力
+  - （例）`0oa125l5wyysLqlGb698`
+- シークレットを入力
+  - （例）**************
+- Add ボタンをクリック
+
+<img alt="image" src="https://github.com/user-attachments/assets/df2034b2-7384-4227-b8dd-cacbb9855860" />
+
+## Scopes を設定
+
+- Scopes
+  - `openid email`
+
+<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/e708c836-c9ea-48ca-8d46-1deff0f05995" />
+
+## 認証フローの作成
+- first login auto link
+  - Detect existing broker user
+  - Automatically set existing user
+- ID プロバイダーの First login flow override に設定
+
+# テスト
+
+- Keycloak にユーザー作成
+  - username: test
+  - email: 自分のメールアドレス
+- Okta にユーザー作成（不要？）
+- テスト実施
+  - account-console アクセス
+    - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/account/
+  - okta-oidc ボタンをクリック
