@@ -94,6 +94,18 @@ https://integrator-2581354-admin.okta.com/admin/home
     - パスワードを設定するにチェック
     - パスワード：
     - ユーザーは​初回の​ログイン時に​パスワードを​変更する​必要が​ありますのチェックを外す
+  - アプリケーションを割り当てボタンをクリック
+
+oidc-01.png
+
+  - 作成したアプリケーションの割り当てをクリック
+
+oidc-02.png
+
+  - 編集して戻るボタンをクリック
+
+oidc-03.png
+
 - テスト実施
   - account-console アクセス
     - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/account/
