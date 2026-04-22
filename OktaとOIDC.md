@@ -23,7 +23,11 @@ https://integrator-2581354-admin.okta.com/admin/home
 - アプリ統合名を入力
   - （例）local-keycloak-oidc
 - サインインリダイレクト URI を入力
-  - （例）`https://demographic-commissioner-cancelled-liver.trycloudflare.com/*`
+  - Keycloak の ID プロバイダーの設定の Redirect URI
+    - （例）`https://installations-camera-beijing-und.trycloudflare.com/realms/test/broker/okta-oidc/endpoint`
+  - または、`*`を有効にする
+    - ログインURIリダイレクトのワイルドカード*を許可。にチェック
+    - （例）`https://demographic-commissioner-cancelled-liver.trycloudflare.com/*`
 
 <img alt="image" src="https://github.com/user-attachments/assets/0584e8ea-f36d-4cd6-9c56-99e6f924a282" />
 
@@ -82,7 +86,14 @@ https://integrator-2581354-admin.okta.com/admin/home
 - Keycloak にユーザー作成
   - username: test
   - email: 自分のメールアドレス
-- Okta にユーザー作成（不要？）
+- Okta にユーザー作成
+  - ディレクトリ > ユーザー > ユーザーを追加ボタン
+    - 姓：test
+    - 名：test
+    - ユーザー名：自分のメールアドレス
+    - パスワードを設定するにチェック
+    - パスワード：
+    - ユーザーは​初回の​ログイン時に​パスワードを​変更する​必要が​ありますのチェックを外す
 - テスト実施
   - account-console アクセス
     - （例）https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/account/
