@@ -73,7 +73,7 @@ https://integrator-2581354-admin.okta.com/admin/home
 - Scopes
   - `openid email`
 
-<img width="2544" height="1336" alt="image" src="https://github.com/user-attachments/assets/e708c836-c9ea-48ca-8d46-1deff0f05995" />
+<img alt="image" src="https://github.com/user-attachments/assets/e708c836-c9ea-48ca-8d46-1deff0f05995" />
 
 ## 認証フローの作成
 - first login auto link
@@ -96,15 +96,15 @@ https://integrator-2581354-admin.okta.com/admin/home
     - ユーザーは​初回の​ログイン時に​パスワードを​変更する​必要が​ありますのチェックを外す
   - アプリケーションを割り当てボタンをクリック
 
-oidc-01.png
+<img alt="oidc-01" src="https://github.com/user-attachments/assets/e53dd548-ad2a-4ab5-ba23-c35f96631dc2" />
 
   - 作成したアプリケーションの割り当てをクリック
 
-oidc-02.png
+<img alt="oidc-02" src="https://github.com/user-attachments/assets/8cc715d5-a561-4590-8de8-a235ee115399" />
 
   - 編集して戻るボタンをクリック
 
-oidc-03.png
+<img alt="oidc-03" src="https://github.com/user-attachments/assets/c456b73e-983a-43f8-b067-725196c8dece" />
 
 - テスト実施
   - account-console アクセス
