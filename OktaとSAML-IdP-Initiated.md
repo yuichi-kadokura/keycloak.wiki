@@ -55,3 +55,20 @@ https://github.com/yuichi-kadokura/keycloak/wiki/EntraID%E3%81%A8SAML-SP%E2%80%9
 
 https://github.com/yuichi-kadokura/keycloak/wiki/Okta%E3%81%A8OIDC#%E3%83%86%E3%82%B9%E3%83%88 と同様
 
+# トラブルシューティング
+
+## `Login timeout. Please sign in again.` エラーとなったとき
+
+<img width="636" height="316" alt="image" src="https://github.com/user-attachments/assets/938bd23e-b1ff-4d49-ba4e-552f496d7e69" />
+
+- Keycloakのエラーログを確認
+- ブラウザの開発者ツールで SAML アサーションを解析
+- Entity ID が間違っていないか？
+  - Keycloak と IdP の Entity ID は完全一致している必要がある
+  - Okta では Entity ID のことを `オーディエンス制限` と呼ぶ
+
+<img alt="image" src="https://github.com/user-attachments/assets/edea5894-ae3c-493f-bca8-435702160426" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/308c7443-3338-4696-bad2-ecc1ec5f1521" />
+
+
