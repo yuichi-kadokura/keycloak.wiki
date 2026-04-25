@@ -65,6 +65,7 @@ https://github.com/yuichi-kadokura/keycloak/wiki/Okta%E3%81%A8OIDC#%E3%83%86%E3%
 - ブラウザの開発者ツールで SAML アサーションを解析
 - Entity ID が間違っていないか？
   - Keycloak と IdP の Entity ID は完全一致している必要がある
+    - 今回はこれが原因。IdP の設定の URL 末尾に `/` が余計についていた
   - Okta では Entity ID のことを `オーディエンス制限` と呼ぶ
 
 <img alt="image" src="https://github.com/user-attachments/assets/edea5894-ae3c-493f-bca8-435702160426" />
