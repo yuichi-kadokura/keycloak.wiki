@@ -175,4 +175,24 @@ Google 管理コンソールで Keycloak を「SAML アプリ」として登録�
 
 <img alt="image" src="https://github.com/user-attachments/assets/e5329491-083a-4d23-94b0-8cb7d1b58ed9" />
 
+<img alt="image" src="https://github.com/user-attachments/assets/e550d248-dc2d-4d60-8ece-120ccb3d04eb" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/a0ce327b-9933-416b-8176-981a71b90716" />
+
+
+
 </details>
+
+## 4. 検証の実施とトラブルシューティング
+
+設定が完了したら、Keycloak のログイン画面で「google」ボタンをクリックします。
+
+よくあるエラーとチェックポイント
+
+| 現象 | 原因と対策 |
+|-|-|
+|Google 側でエラー 403 (app_not_configured) | Google 側で SAML アプリのステータスが「オン」になっていないか、エンティティ ID が不一致。|
+| Keycloak で "Invalid Request" | Keycloak の Alias と、Google 側に設定した ACS URL のパスが一致しているか確認。|
+| 署名検証エラー (Signature validation failed) | Google のメタデータに含まれる証明書が、Keycloak の Identity Provider 設定に正しく反映されているか確認。|
+| 無限ループ / ログイン後に戻らない | RelayState が正しく処理されているか確認。Keycloak 側で HTTP-POST バインディングが優先されているかチェック。|
+
