@@ -137,6 +137,8 @@ cloudflared service install <YOUR_TOKEN>
 
 <details>
 
+<img alt="image" src="https://github.com/user-attachments/assets/0e547e8c-f6cc-45c7-9c0c-b896e6673e83" />
+
 そのメッセージが表示されても、**通常の「Public Hostname（インターネット公開）」の設定であれば、基本的には無視して（そのまま進めて）大丈夫です。**
 
 混乱を招きやすいポイントなのですが、Cloudflare Tunnel には大きく分けて2つの使い方があり、今回の用途ではそのメッセージに該当しない可能性が高いからです。
@@ -172,10 +174,8 @@ Google からの SAML 認証レスポンスを受け取るための「Public Hos
 もし画面が出ない（502 や 504 エラーになる）場合は、ローカルで実行している `cloudflared` のログを見てみてください。そこに `Connection refused` と出ていれば、Cloudflare 側ではなく、ローカルの Keycloak との接続の問題（ポート番号間違いなど）です。
 
 次は、ブラウザから無事に Keycloak が見えましたでしょうか？
+
 </details>
-
-<img alt="image" src="https://github.com/user-attachments/assets/0e547e8c-f6cc-45c7-9c0c-b896e6673e83" />
-
 
 </details>
 
