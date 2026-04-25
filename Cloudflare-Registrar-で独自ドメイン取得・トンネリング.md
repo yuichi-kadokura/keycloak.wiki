@@ -58,6 +58,67 @@ Cloudflare で取得したドメインを、ローカルで動いている Keycl
 3.  名前（例: `local-keycloak`）を付けて保存。
 4.  表示される「Install and run a connector」のコマンドをローカル PC のターミナルで実行して、接続を確立します。
 
+<details>
+
+<summary>画面イメージ</summary>
+
+<img alt="image" src="https://github.com/user-attachments/assets/d9cdd6b2-d678-4f6e-85cb-77903694710a" />
+
+- 以下のメッセージが表示されたときはサービスが競合しているのでアインインストール
+
+<img alt="image" src="https://github.com/user-attachments/assets/1618e51b-251d-4b53-8c34-274c0cf3aaac" />
+
+`cloudflared service is already installed` というメッセージは、過去にインストールした `cloudflared` のサービス設定が残っており、今回新しく追加しようとしたトークンや設定と競合していることを示しています。
+
+トンネルを **HEALTHY** にするための、最も確実なクリーンアップ手順を解説します。
+
+---
+
+### 1. 既存サービスのアンインストール
+まずは、現在中途半端に残っている古いサービス設定を削除します。**管理者権限**でターミナル（PowerShell またはコマンドプロンプト）を開き、以下のコマンドを実行してください。
+
+```powershell
+cloudflared service uninstall
+```
+
+### 2. トンネルの再接続（手動実行で確認）
+サービスとして登録する前に、まず**コマンド単体でトンネルが立ち上がるか**を確認します。Cloudflare Zero Trust のダッシュボードに表示されている `cloudflared.exe tunnel run --token <YOUR_TOKEN>` をそのままコピーして実行してください。
+
+```powershell
+.\cloudflared.exe tunnel run --token <ここにお使いのトークンを貼り付け>
+```
+
+* **ここでログを確認**: `INF Connected to NRT`（成田エッジ）や `INF Registered tunnel connector` と表示されれば、ダッシュボード上のステータスが **HEALTHY** に変わります。
+* **エラーが出る場合**: 他の `cloudflared` プロセスが既に動いている可能性があります。タスクマネージャーで `cloudflared` を探し、すべて終了させてから再試行してください。
+
+### 3. 改めてサービスとして登録（自動起動したい場合）
+手動実行で HEALTHY になることが確認できたら、PC 起動時に自動で立ち上がるようにサービス登録し直します。
+
+```powershell
+cloudflared service install <YOUR_TOKEN>
+```
+
+---
+
+### 💡 それでも HEALTHY にならない場合のチェックリスト
+
+1.  **トークンの再発行**: 
+    もし何度も失敗している場合は、一旦ダッシュボードでその Tunnel を削除し、新しく作り直してフレッシュなトークンを取得するのも手です。
+2.  **プロキシ/ファイアウォール**: 
+    社内環境やセキュリティソフトが Cloudflare のエッジへの外部通信（ポート 7844 / UDP/QUIC）をブロックしていないか確認してください。
+    * *対策*: `-no-autoupdate` オプションを付けたり、`protocol: http2` を試すと通ることがあります。
+3.  **多重起動の確認**: 
+    「already installed」と出るのは、Windows のサービス一覧（`services.msc`）に既に **Cloudflared** という名前のサービスが存在しているからです。手動で「停止」してからアンインストールを試みてください。
+
+### 次のステップ
+ターミナルで `INF Connected` と出て、ダッシュボードが **HEALTHY** になったら、ブラウザから `https://sso.yourdomain.com` を叩いてみてください。
+
+もし **502 Bad Gateway** が出る場合は、トンネル自体は繋がっていますが、その先の `localhost:8080` (Keycloak) が起動していないか、ポートが間違っている状態です。状況はいかがでしょうか？
+
+<img alt="image" src="https://github.com/user-attachments/assets/deebf3e5-af59-4756-b0cf-40de64bd097f" />
+
+</details>
+
 ### 3. ルーティングの設定（Public Hostnames）
 トンネルが「HEALTHY」になったら、外部公開する URL を紐付けます。
 
