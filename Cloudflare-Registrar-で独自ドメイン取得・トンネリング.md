@@ -127,7 +127,57 @@ cloudflared service install <YOUR_TOKEN>
     * Type: `HTTPS` (または `HTTP`)
     * URL: `localhost:8080` （Keycloak 等が動いているポート）
 
+<details>
 
+<summary>画面イメージ</summary>
+
+<img alt="image" src="https://github.com/user-attachments/assets/e335d16a-6af9-4634-93cf-ac14c05aa236" />
+
+- 作成時にメッセージが出るが無視
+
+<details>
+
+そのメッセージが表示されても、**通常の「Public Hostname（インターネット公開）」の設定であれば、基本的には無視して（そのまま進めて）大丈夫です。**
+
+混乱を招きやすいポイントなのですが、Cloudflare Tunnel には大きく分けて2つの使い方があり、今回の用途ではそのメッセージに該当しない可能性が高いからです。
+
+---
+
+### 1. なぜ無視していいのか？
+表示されている警告は、**「Cloudflare One（WARPクライアント）」を使って社内ネットワークに接続する（プライベートルーティング）** 場合の設定に関するものです。
+
+* **今の目的**: `sso.yourdomain.com` を**インターネットに公開**し、Google (Cloud Identity) からアクセスできるようにする。
+* **メッセージの内容**: あなたのPCに **WARP（VPNアプリ）** を入れている場合に、そのアプリ経由でローカルIP（100.64.x.xなど）に通信を通すための設定。
+
+Google からの SAML 認証レスポンスを受け取るための「Public Hostname」設定であれば、この警告設定を行わなくても、外部のブラウザからあなたの Keycloak にアクセスできます。
+
+---
+
+### 2. もしアクセスできない場合に確認すること
+もし `https://sso.yourdomain.com` にアクセスしてエラーが出る場合は、警告の内容よりも以下の **「Public Hostname」タブの設定** を見直してください。
+
+* **Service Type & URL**: 
+    * `HTTP` または `HTTPS` になっていますか？
+    * `localhost:8080` (Keycloakのポート) になっていますか？
+* **HTTP Host Header (重要)**:
+    * [Additional application settings] > [HTTP Settings] の **HTTP Host Header** に `sso.yourdomain.com` を入力しましたか？（これがないと、ローカルの Keycloak がリクエストを拒否することがあります）
+
+---
+
+### 3. メッセージが消えない・気になる場合
+このメッセージは、Tunnel の設定画面で「Private Network」の設定が有効になっていたり、特定のルーティング設定が残っていたりすると表示されることがあります。
+
+エンジニアとして検証を進める上では、まずは **ブラウザから `https://sso.yourdomain.com` を叩いて、Keycloak の Welcome 画面が出るか** を最優先で確認してください。
+
+もし画面が出ない（502 や 504 エラーになる）場合は、ローカルで実行している `cloudflared` のログを見てみてください。そこに `Connection refused` と出ていれば、Cloudflare 側ではなく、ローカルの Keycloak との接続の問題（ポート番号間違いなど）です。
+
+次は、ブラウザから無事に Keycloak が見えましたでしょうか？
+</details>
+
+<img alt="image" src="https://github.com/user-attachments/assets/0e547e8c-f6cc-45c7-9c0c-b896e6673e83" />
+
+
+</details>
 
 ---
 
