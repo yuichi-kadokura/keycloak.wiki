@@ -99,6 +99,7 @@
 
 ## メタデータの修正
 - SingleLogoutService の Location の値に `/clients/dummy-client` を追記
+- SingleLogoutService を削除
 - Entity
 ```diff
 <md:EntityDescriptor xmlns="urn:oasis:names:tc:SAML:2.0:metadata"
@@ -109,10 +110,10 @@
     ID="ID_6e40ff46-17c5-4dd4-a6e9-9c8f79f83e75">
     <md:SPSSODescriptor protocolSupportEnumeration="urn:oasis:names:tc:SAML:2.0:protocol"
         AuthnRequestsSigned="false" WantAssertionsSigned="false">
-        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
-        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
+-        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-Redirect"
+-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
+-        <md:SingleLogoutService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
+-            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"></md:SingleLogoutService>
         <md:NameIDFormat>urn:oasis:names:tc:SAML:1.1:nameid-format:unspecified</md:NameIDFormat>
         <md:AssertionConsumerService Binding="urn:oasis:names:tc:SAML:2.0:bindings:HTTP-POST"
 -            Location="https://reporters-michelle-true-tiger.trycloudflare.com/realms/test/broker/entraid/endpoint"
