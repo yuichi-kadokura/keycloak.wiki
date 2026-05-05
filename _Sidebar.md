@@ -7,6 +7,7 @@
   - [[ 3. KeycloakでSSO準備 (docker‐nginx‐cloudflared) ]]
 - SSO 検証
   - Entra ID
+    - [[ Microsoft Entra ID Free（無料）を契約 ]]
     - [[ 4. EntraIDとSAML SP‐Initiated ]]
     - [[ 5. EntraIDとSAML IdP‐Initiated ]]
   - Okta
