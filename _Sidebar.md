@@ -11,9 +11,11 @@
     - [[ 4. EntraIDとSAML SP‐Initiated ]]
     - [[ 5. EntraIDとSAML IdP‐Initiated ]]
   - Okta
+    - [[ Okta（Integrator Free Plan）に登録 ]]
     - [[ 6. OktaとOIDC ]]
     - [[ 7. OktaとSAML SP Initiated ]]
   - Cloud Identity
+    - [[ Cloud Identity の申し込みと設定 ]]
     - [[ 8. Cloud Identity と Keycloak の SAML 連携 ]]
     - [[ 9. Cloud Identity と Keycloak の OIDC 連携 ]]
   - Keycloak
