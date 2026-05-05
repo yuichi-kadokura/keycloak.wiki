@@ -123,3 +123,16 @@ Google Workspace を利用していない場合は、以下の手順で新規ア
 <img alt="image" src="https://github.com/user-attachments/assets/be6c0b89-7002-4c62-a07b-cd0a314d1eb0" />
 
 </details>
+
+## 無料トライアルを試す
+- 住所とクレジットカード登録が必要
+
+<details>
+
+<img alt="image" src="https://github.com/user-attachments/assets/21a7da2a-0c0f-4de7-842b-1e5d6682b91e" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/1927a7e7-3dfc-43df-8912-ba83f87bb782" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/7ed554e3-6372-48a1-bf3e-c40c330346cc" />
+
+</details>
