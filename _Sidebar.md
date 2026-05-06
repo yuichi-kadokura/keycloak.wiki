@@ -8,15 +8,15 @@
 - SSO 検証
   - Entra ID
     - [[ Microsoft Entra ID Free（無料）を契約 ]]
-    - [[ 4. EntraIDとSAML SP‐Initiated ]]
-    - [[ 5. EntraIDとSAML IdP‐Initiated ]]
+    - [[ EntraIDとSAML SP‐Initiated ]]
+    - [[ EntraIDとSAML IdP‐Initiated ]]
   - Okta
     - [[ Okta（Integrator Free Plan）に登録 ]]
-    - [[ 6. OktaとOIDC ]]
-    - [[ 7. OktaとSAML SP Initiated ]]
+    - [[ OktaとOIDC ]]
+    - [[ OktaとSAML SP Initiated ]]
   - Cloud Identity
     - [[ Cloud Identity の申し込みと設定 ]]
-    - [[ 8. Cloud Identity と Keycloak の SAML 連携 ]]
-    - [[ 9. Cloud Identity と Keycloak の OIDC 連携 ]]
+    - [[ Cloud Identity と Keycloak の SAML 連携 ]]
+    - [[ Cloud Identity と Keycloak の OIDC 連携 ]]
   - Keycloak
-    - [[ 10. ローカル Keycloak 同士で SAML 連携 ]]
+    - [[ ローカル Keycloak 同士で SAML 連携 ]]
