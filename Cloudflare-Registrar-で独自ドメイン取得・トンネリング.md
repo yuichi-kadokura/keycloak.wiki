@@ -135,7 +135,16 @@ cloudflared service install <YOUR_TOKEN>
 
 </details>
 
+
+## サマリ
+
+```powershell
+.\cloudflared.exe tunnel run --token <ここにお使いのトークンを貼り付け>
+```
+
 ---
+
+<details>
 
 ## 💡 Keycloak 検証時の重要ポイント
 
@@ -161,3 +170,4 @@ Keycloak が自分自身の URL を正しく認識できるようにします。
 
 構築中に `cloudflared` がコネクトしない、あるいは Keycloak で 404/502 エラーが出るなどの問題があれば、ログの内容と一緒に教えてください。
 
+</details>
