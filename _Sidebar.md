@@ -2,9 +2,9 @@
 - [[ Home ]]
 - [[ はじめに ]]
 - 設定
-  - [[ 1. Cloudflare Registrar で独自ドメイン取得・トンネリング ]]
-  - [[ 2. KeycloakでSSO準備 ]]
-  - [[ 3. KeycloakでSSO準備 (docker‐nginx‐cloudflared) ]]
+  - [[ Cloudflare Registrar で独自ドメイン取得・トンネリング ]]
+  - [[ KeycloakでSSO準備 ]]
+  - [[ KeycloakでSSO準備 (docker‐nginx‐cloudflared) ]]
 - SSO 検証
   - Entra ID
     - [[ Microsoft Entra ID Free（無料）を契約 ]]
