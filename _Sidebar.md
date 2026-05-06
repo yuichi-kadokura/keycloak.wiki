@@ -19,4 +19,4 @@
     - [[ Cloud Identity と SAML SP‐Initiated ]]
     - [[ Cloud Identity と OIDC ]]
   - Keycloak
-    - [[ ローカル Keycloak 同士で SAML SP-Initiated ]]
+    - [[ ローカル Keycloak 同士で SAML SP‐Initiated ]]
