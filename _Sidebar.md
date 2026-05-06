@@ -16,7 +16,7 @@
     - [[ OktaとSAML SP Initiated ]]
   - Cloud Identity
     - [[ Cloud Identity の申し込みと設定 ]]
-    - [[ Cloud Identity と Keycloak の SAML 連携 ]]
-    - [[ Cloud Identity と Keycloak の OIDC 連携 ]]
+    - [[ Cloud Identity と SAML SP‐Initiated ]]
+    - [[ Cloud Identity と OIDC ]]
   - Keycloak
-    - [[ ローカル Keycloak 同士で SAML 連携 ]]
+    - [[ ローカル Keycloak 同士で SAML SP-Initiated ]]
