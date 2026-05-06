@@ -1,4 +1,7 @@
 # cloudflare
+
+https://dash.cloudflare.com/login
+
 Google でログイン
 
 ## ドメイン取得の支払いについて
