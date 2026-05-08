@@ -5,6 +5,7 @@
   - [[ Cloudflare Registrar で独自ドメイン取得・トンネリング ]]
   - [[ KeycloakでSSO準備 ]]
   - [[ KeycloakでSSO準備 (docker‐nginx‐cloudflared) ]]
+  - [[ IdP‐Initiated 検証準備 ]]
 - SSO 検証
   - Entra ID
     - [[ Microsoft Entra ID Free（無料）を契約 ]]
