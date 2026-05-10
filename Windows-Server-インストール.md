@@ -37,3 +37,39 @@
 <img alt="image" src="https://github.com/user-attachments/assets/5ea80be1-dc57-41df-9fad-a0a5bf1f0589" />
 
 </details>
+
+# VM の作成
+
+## 1. 仮想マシン新規作成ウィザードの開始
+1. Hyper-V マネージャー を開きます。
+2. 右側の「操作」ペインで、[新規] ＞ [仮想マシン] をクリックします。
+3.「開始する前に」という画面が出たら、そのまま [次へ] を押します。
+
+<details>
+
+<summary>画面イメージ</summary>
+
+<img alt="image" src="https://github.com/user-attachments/assets/38796f99-1f22-4b39-8769-dfb058040ed0" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/69e3c9fb-772b-4190-ae76-2cc38c61bebb" />
+
+<img alt="image" src="https://github.com/user-attachments/assets/1e17c5eb-57dd-41cf-b327-d11b96e1b4d1" />
+
+</details>
+
+## 
+
+
+# VM 側の IP アドレスを確認・設定する
+VM を起動し、サインインします。外部スイッチの場合、通常はルーターから自動的に IP が割り振られます。
+1. VM 内で PowerShell を開き、ipconfig を実行します。
+2. IPv4 アドレス をメモします（例: 192.168.1.50）。
+3.注意: AD 連携を検証する場合、後でこのアドレスを「固定 IP」にする必要がありますが、まずは疎通確認のために自動取得のままで進めます。
+
+
+
+# 評価版 ISO の入手
+Microsoft が提供している Windows Server Evaluation を使用します。180 日間フル機能が使えます。
+- 対象: Windows Server 2022 または 2025
+- 入手先: [Microsoft Evaluation Center](https://www.microsoft.com/ja-jp/evalcenter/download-windows-server-2022)
+- 選択: ISO ダウンロード を選択して、インストールメディアを落とします。
